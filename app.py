@@ -1,13 +1,14 @@
 import streamlit as st
 from modulos import calculo
-from modulos import datos # Importamos nuestro nuevo módulo
+from modulos import datos
+from modulos import estadistica # Importamos el nuevo módulo
 
 st.set_page_config(page_title="Analytics Altum", page_icon="🚀", layout="wide")
 
 st.sidebar.title("⚙️ Navegación")
 modulo_seleccionado = st.sidebar.radio(
     "Selecciona un módulo:",
-    ["🏠 Inicio", "📈 Cálculo y Optimización", "📊 Datos Reales"] # Agregamos la nueva opción
+    ["🏠 Inicio", "📈 Cálculo y Optimización", "📊 Datos Reales", "📉 Análisis Estadístico"] # Nueva opción aquí
 )
 
 if modulo_seleccionado == "🏠 Inicio":
@@ -19,5 +20,8 @@ elif modulo_seleccionado == "📈 Cálculo y Optimización":
     calculo.mostrar_interfaz()
 
 elif modulo_seleccionado == "📊 Datos Reales":
-    # Llamamos a la interfaz que acabamos de crear
     datos.mostrar_interfaz()
+
+elif modulo_seleccionado == "📉 Análisis Estadístico":
+    # Llamamos a la nueva interfaz
+    estadistica.mostrar_interfaz()
